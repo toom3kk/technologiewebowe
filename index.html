@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KseroPro - serwis i sprzedaż kserokopiarek. Profesjonalne urządzenia, naprawa i materiały eksploatacyjne.">
+  <title>KseroPro — Serwis i Sprzedaż Kserokopiarek</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#start" class="logo" aria-label="KseroPro - strona główna">
+        <span class="logo-mark" aria-hidden="true">🖨️</span>
+        <span class="logo-text">Ksero<strong>Pro</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Nawigacja główna">
+        <ul class="nav-list">
+          <li><a href="#start">Start</a></li>
+          <li><a href="#oferta">Oferta</a></li>
+          <li><a href="#katalog">Katalog</a></li>
+          <li><a href="#serwis">Serwis</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="start" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow">Serwis &middot; Sprzedaż &middot; Materiały eksploatacyjne</p>
+          <h1 id="hero-title">Niezawodne kserokopiarki dla Twojej firmy</h1>
+          <p class="hero-lead">
+            Sprzedaż, dzierżawa i profesjonalny serwis urządzeń wielofunkcyjnych.
+            Reagujemy w 24 h, dbamy o ciągłość Twojej pracy biurowej.
+          </p>
+          <div class="hero-actions">
+            <a href="#katalog" class="btn btn-primary">Zobacz katalog</a>
+            <a href="#serwis" class="btn btn-ghost">Zgłoś serwis</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="hero-stat"><span class="num">24h</span><span class="lbl">Czas reakcji</span></div>
+          <div class="hero-stat"><span class="num">+1500</span><span class="lbl">Obsłużonych firm</span></div>
+          <div class="hero-stat"><span class="num">15 lat</span><span class="lbl">Doświadczenia</span></div>
+          <div class="hero-stat"><span class="num">99%</span><span class="lbl">Zadowolonych klientów</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFERTA -->
+    <section id="oferta" class="offer" aria-labelledby="offer-title">
+      <div class="container">
+        <h2 id="offer-title" class="section-title">Co dla Ciebie mamy</h2>
+        <p class="section-sub">Kompleksowa obsługa urządzeń drukujących — od zakupu po materiały eksploatacyjne.</p>
+        <div class="offer-grid">
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">🛒</div>
+            <h3>Sprzedaż urządzeń</h3>
+            <p>Nowe i poleasingowe kserokopiarki renomowanych marek z gwarancją.</p>
+          </article>
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">🔧</div>
+            <h3>Serwis i naprawy</h3>
+            <p>Diagnostyka, naprawa oraz przeglądy okresowe z dojazdem do klienta.</p>
+          </article>
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">📦</div>
+            <h3>Materiały eksploatacyjne</h3>
+            <p>Tonery, bębny i części zamienne dostępne od ręki na magazynie.</p>
+          </article>
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">📄</div>
+            <h3>Dzierżawa i druk</h3>
+            <p>Elastyczne umowy dzierżawy oraz rozliczenie kosztów wydruku.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG (CRUD) -->
+    <section id="katalog" class="catalog" aria-labelledby="catalog-title">
+      <div class="container catalog-layout">
+        <div class="catalog-main">
+          <h2 id="catalog-title" class="section-title">Katalog urządzeń</h2>
+          <p class="section-sub">
+            Przeglądaj dostępne modele. Możesz dodać nowy model do katalogu lub usunąć istniejący.
+          </p>
+
+          <div class="catalog-toolbar">
+            <label class="sr-only" for="filter-input">Filtruj katalog</label>
+            <input type="search" id="filter-input" class="filter-input" placeholder="Szukaj po nazwie lub marce…" autocomplete="off">
+            <label class="sr-only" for="sort-select">Sortuj katalog</label>
+            <select id="sort-select" class="sort-select">
+              <option value="default">Sortuj: domyślnie</option>
+              <option value="price-asc">Cena: rosnąco</option>
+              <option value="price-desc">Cena: malejąco</option>
+              <option value="name-asc">Nazwa: A–Z</option>
+            </select>
+          </div>
+
+          <p id="catalog-count" class="catalog-count" role="status" aria-live="polite"></p>
+
+          <div id="catalog-grid" class="product-grid">
+            <!-- Karty generowane dynamicznie przez JavaScript -->
+          </div>
+
+          <p id="empty-state" class="empty-state" hidden>Brak urządzeń spełniających kryteria.</p>
+        </div>
+
+        <aside class="catalog-aside" aria-labelledby="form-title">
+          <h3 id="form-title">Dodaj urządzenie</h3>
+          <p class="form-hint">Uzupełnij dane, aby dodać model do katalogu.</p>
+          <form id="add-form" novalidate>
+            <div class="field">
+              <label for="model-name">Nazwa modelu</label>
+              <input type="text" id="model-name" name="model-name" required placeholder="np. Canon iR 2625i">
+            </div>
+            <div class="field">
+              <label for="model-brand">Marka</label>
+              <input type="text" id="model-brand" name="model-brand" required placeholder="np. Canon" list="brand-list">
+              <datalist id="brand-list">
+                <option value="Canon"></option>
+                <option value="Ricoh"></option>
+                <option value="Xerox"></option>
+                <option value="Konica Minolta"></option>
+                <option value="Kyocera"></option>
+                <option value="HP"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="model-speed">Prędkość druku (str./min)</label>
+              <input type="number" id="model-speed" name="model-speed" min="1" max="200" step="1" required placeholder="np. 25">
+            </div>
+            <div class="field">
+              <label for="model-price">Cena (zł netto)</label>
+              <input type="number" id="model-price" name="model-price" min="0" step="0.01" required placeholder="np. 4999">
+            </div>
+            <div class="field">
+              <label for="model-available">Dostępny od</label>
+              <input type="date" id="model-available" name="model-available" required>
+            </div>
+            <div class="field">
+              <label for="model-condition">Stan</label>
+              <select id="model-condition" name="model-condition" required>
+                <option value="Nowy">Nowy</option>
+                <option value="Poleasingowy">Poleasingowy</option>
+                <option value="Używany">Używany</option>
+              </select>
+            </div>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary btn-block">Dodaj do katalogu</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERWIS / FORMULARZ KONTAKTU -->
+    <section id="serwis" class="service" aria-labelledby="service-title">
+      <div class="container service-layout">
+        <div class="service-info">
+          <h2 id="service-title" class="section-title">Zgłoszenie serwisowe</h2>
+          <p class="section-sub">
+            Twoje urządzenie wymaga przeglądu lub naprawy? Wypełnij formularz — oddzwonimy w ciągu 24 godzin.
+          </p>
+          <ul class="service-list">
+            <li>Dojazd technika na terenie całego województwa</li>
+            <li>Oryginalne części zamienne</li>
+            <li>Umowy serwisowe SLA dla firm</li>
+          </ul>
+        </div>
+        <form id="service-form" class="service-form" novalidate>
+          <div class="field">
+            <label for="client-name">Imię i nazwisko</label>
+            <input type="text" id="client-name" name="client-name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="client-email">Adres e-mail</label>
+            <input type="email" id="client-email" name="client-email" required autocomplete="email" placeholder="np. jan@firma.pl">
+          </div>
+          <div class="field">
+            <label for="client-phone">Telefon</label>
+            <input type="tel" id="client-phone" name="client-phone" pattern="[0-9 +()-]{9,}" placeholder="np. 600 100 200" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="client-msg">Opis problemu</label>
+            <textarea id="client-msg" name="client-msg" rows="4" required placeholder="Opisz krótko usterkę…"></textarea>
+          </div>
+          <p id="service-feedback" class="form-success" role="status" aria-live="polite" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block">Wyślij zgłoszenie</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <span class="logo-text footer-logo">Ksero<strong>Pro</strong></span>
+        <p>Twój partner w obsłudze urządzeń drukujących od 2010 roku.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <address>
+          ul. Drukarska 12<br>
+          00-001 Warszawa<br>
+          <a href="tel:+48600100200">+48 600 100 200</a><br>
+          <a href="mailto:biuro@kseropro.pl">biuro@kseropro.pl</a>
+        </address>
+      </div>
+      <div class="footer-col">
+        <h4>Godziny pracy</h4>
+        <p>Pon–Pt: 8:00–18:00<br>Sob: 9:00–14:00</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> KseroPro. Wszelkie prawa zastrzeżone.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/app.js"></script>
+</body>
+</html>
